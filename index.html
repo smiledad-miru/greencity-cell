@@ -20,7 +20,8 @@ html,body{margin:0;height:100%;background:#fbfcf8;font-family:-apple-system,Blin
 <script>(function(){
 var EX='https://script.google.com/macros/s/AKfycbx8RST5FJ0e2lTBRal-BkdxB7shj6FrqEtXsb_hOjXJjCOaXRxhxgkgabTIk2y-sdbObw/exec', f=document.getElementById('f'), fb=document.getElementById('fb'), loaded=false;
 f.onload=function(){ loaded=true; };
-f.src=EX+(location.search||"");
+var q=location.search||"";try{if(/[?&]leader=/.test(q))localStorage.setItem("cellLeader","1");else if(localStorage.getItem("cellLeader")==="1")q="?leader=1";}catch(e){}
+f.src=EX+q;
 setTimeout(function(){ if(!loaded) fb.style.display='block'; },15000);
 document.getElementById('rl').onclick=function(e){ e.preventDefault(); fb.style.display='none'; loaded=false; f.src=EX+'?r='+Date.now(); setTimeout(function(){ if(!loaded) fb.style.display='block'; },20000); };
 })();</script>

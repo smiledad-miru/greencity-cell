@@ -1,7 +1,6 @@
 {
  "name": "그린시티교회 우리 부부 셀",
  "short_name": "우리 부부 셀",
- "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
