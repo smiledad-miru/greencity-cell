@@ -2,6 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>우리 부부 셀</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="우리 부부 셀">
 <meta name="application-name" content="우리 부부 셀">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +20,7 @@ html,body{margin:0;height:100%;background:#fbfcf8;font-family:-apple-system,Blin
 <script>(function(){
 var EX='https://script.google.com/macros/s/AKfycbx8RST5FJ0e2lTBRal-BkdxB7shj6FrqEtXsb_hOjXJjCOaXRxhxgkgabTIk2y-sdbObw/exec', f=document.getElementById('f'), fb=document.getElementById('fb'), loaded=false;
 f.onload=function(){ loaded=true; };
-f.src=EX;
+f.src=EX+(location.search||"");
 setTimeout(function(){ if(!loaded) fb.style.display='block'; },15000);
 document.getElementById('rl').onclick=function(e){ e.preventDefault(); fb.style.display='none'; loaded=false; f.src=EX+'?r='+Date.now(); setTimeout(function(){ if(!loaded) fb.style.display='block'; },20000); };
 })();</script>
