@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 부부 셀</title>
+<meta name="apple-mobile-web-app-title" content="우리 부부 셀">
+<meta name="application-name" content="우리 부부 셀">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4a9a42">
+<style>
+html,body{margin:0;height:100%;background:#fbfcf8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#f{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0);width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#fbfcf8}
+#fb{display:none;position:fixed;left:16px;right:16px;bottom:24px;background:#fff;border:1px solid #dfe6d8;border-radius:14px;padding:14px 16px;font-size:14px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:2}
+#fb a{color:#2c6a29;font-weight:700}
+</style></head><body>
+<iframe id="f" title="우리 부부 셀" allow="clipboard-write; web-share"></iframe>
+<div id="fb">화면이 늦게 열리고 있어요. <a href="#" id="rl">다시 불러오기</a></div>
+<script>(function(){
+var EX='https://script.google.com/macros/s/AKfycbzPnvkOsQelwDxjmKI-Ihc6dIaZCyD5BsTBcBpdpCXDgCj6FmymWFrJLUYu_9VVKp9J/exec', f=document.getElementById('f'), fb=document.getElementById('fb'), loaded=false;
+f.onload=function(){ loaded=true; };
+f.src=EX;
+setTimeout(function(){ if(!loaded) fb.style.display='block'; },15000);
+document.getElementById('rl').onclick=function(e){ e.preventDefault(); fb.style.display='none'; loaded=false; f.src=EX+'?r='+Date.now(); setTimeout(function(){ if(!loaded) fb.style.display='block'; },20000); };
+})();</script>
+</body></html>
