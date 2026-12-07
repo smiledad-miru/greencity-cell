@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>우리 부부 셀</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -9,20 +9,15 @@
 <meta name="application-name" content="우리 부부 셀">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#4a9a42">
-<style>
-html,body{margin:0;height:100%;background:#fbfcf8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-#f{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0);width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#fbfcf8}
-#fb{display:none;position:fixed;left:16px;right:16px;bottom:24px;background:#fff;border:1px solid #dfe6d8;border-radius:14px;padding:14px 16px;font-size:14px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:2}
-#fb a{color:#2c6a29;font-weight:700}
-</style></head><body>
-<iframe id="f" title="우리 부부 셀" allow="clipboard-write; web-share"></iframe>
-<div id="fb">화면이 늦게 열리고 있어요. <a href="#" id="rl">다시 불러오기</a></div>
+<style>body{margin:0;background:#fbfcf8;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}#l{padding:48px 20px;text-align:center;color:#2c6a29;font-size:17px}#l a{color:#2c6a29;font-weight:700}</style>
+</head><body><div id="l">불러오는 중…</div>
 <script>(function(){
-var EX='https://script.google.com/macros/s/AKfycbx8RST5FJ0e2lTBRal-BkdxB7shj6FrqEtXsb_hOjXJjCOaXRxhxgkgabTIk2y-sdbObw/exec', f=document.getElementById('f'), fb=document.getElementById('fb'), loaded=false;
-f.onload=function(){ loaded=true; };
-var q=location.search||"";try{if(/[?&]leader=/.test(q))localStorage.setItem("cellLeader","1");else if(localStorage.getItem("cellLeader")==="1")q="?leader=1";}catch(e){}
-f.src=EX+q;
-setTimeout(function(){ if(!loaded) fb.style.display='block'; },15000);
-document.getElementById('rl').onclick=function(e){ e.preventDefault(); fb.style.display='none'; loaded=false; f.src=EX+'?r='+Date.now(); setTimeout(function(){ if(!loaded) fb.style.display='block'; },20000); };
+var EX='https://script.google.com/macros/s/AKfycbx8RST5FJ0e2lTBRal-BkdxB7shj6FrqEtXsb_hOjXJjCOaXRxhxgkgabTIk2y-sdbObw/exec',K='cellApp';
+var HEAD="<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<link rel=\"icon\" type=\"image/png\" href=\"icon-192.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"icon-180.png?v=1\">\n<link rel=\"manifest\" href=\"manifest.webmanifest\">\n<meta name=\"apple-mobile-web-app-title\" content=\"우리 부부 셀\">\n<meta name=\"application-name\" content=\"우리 부부 셀\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"theme-color\" content=\"#4a9a42\">";
+function show(h){h=h.replace('<head>','<head>'+HEAD);document.open();document.write(h);document.close()}
+var c=null;try{c=localStorage.getItem(K)}catch(e){}
+var p=fetch(EX+'?src=1&t='+Date.now(),{credentials:'omit'}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('id="sheetBody"')<0)throw new Error('bad');try{localStorage.setItem(K,t)}catch(e){}return t});
+if(c&&c.indexOf('id="sheetBody"')>=0)show(c);
+else p.then(show).catch(function(){document.getElementById('l').innerHTML='불러오지 못했어요. <a href="">다시 시도</a>'});
 })();</script>
 </body></html>
