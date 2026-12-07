@@ -17,7 +17,7 @@ var HEAD="<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,v
 function show(h){h=h.replace('<head>','<head>'+HEAD);document.open();document.write(h);document.close()}
 var c=null;try{c=localStorage.getItem(K)}catch(e){}
 var p=fetch(EX+'?src=1&t='+Date.now(),{credentials:'omit'}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('id="sheetBody"')<0)throw new Error('bad');try{localStorage.setItem(K,t)}catch(e){}return t});
-if(c&&c.indexOf('id="sheetBody"')>=0)show(c);
+if(c&&c.indexOf('id="sheetBody"')>=0){show(c);p.then(function(t){if(t!==c)show(t)}).catch(function(){})}
 else p.then(show).catch(function(){document.getElementById('l').innerHTML='불러오지 못했어요. <a href="">다시 시도</a>'});
 })();</script>
 </body></html>
