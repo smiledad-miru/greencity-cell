@@ -1,6 +1,7 @@
 {
- "name": "그린시티교회 우리 부부 셀",
- "short_name": "우리 부부 셀",
+ "name": "그린시티교회 행복한 부부 셀",
+ "short_name": "행복한 부부 셀",
+ "start_url": "android.html?app=1",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
@@ -8,8 +9,13 @@
  "lang": "ko",
  "icons": [
   {
-   "src": "icon-192.png",
+   "src": "icon-192.png?v=2",
    "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
    "type": "image/png"
   }
  ]
